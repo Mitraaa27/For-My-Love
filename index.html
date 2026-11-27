@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff0f5">
+    <meta name="description" content="A little birthday surprise made with love.">
+    <title>For My Favorite Person ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BACKGROUND HEARTS -->
+    <div id="hearts"></div>
+
+    <!-- 1. OPENING TERMINAL -->
+    <section id="opening" class="page active">
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <small>Birthday.exe</small>
+            </div>
+
+            <div class="terminal-body">
+                <p class="terminal-green">C:\Users\Developer> run birthday.exe</p>
+
+                <div id="terminalText"></div>
+
+                <div class="progress">
+                    <div id="progressBar"></div>
+                </div>
+
+                <p id="readyText">Initializing surprise...</p>
+
+                <button id="startButton" onclick="startSurprise()" disabled>
+                    RUN PROGRAM ❤️
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. WELCOME -->
+    <section id="welcome" class="page">
+        <div class="content">
+            <div class="floating-icon">✨</div>
+
+            <p class="subtitle">A SPECIAL DAY FOR SOMEONE SPECIAL</p>
+
+            <h1>
+                Happy Birthday,<br>
+                <span id="personName">My Love</span> ❤️
+            </h1>
+
+            <p class="description">
+                Selamat ulang tahun, manusia kesayangan.
+                Hari ini kamu boleh merasa paling spesial.
+                Soalnya memang hari ini giliran kamu dirayakan.
+
+                Aku sudah menyiapkan sesuatu.
+                Tenang, bukan tagihan atau tugas tambahan. WKWK.
+            </p>
+
+            <button onclick="openEnvelopePage()">
+                Open Your Surprise 💌
+            </button>
+        </div>
+    </section>
+
+    <!-- 3. ENVELOPE -->
+    <section id="envelopePage" class="page">
+        <div class="content">
+            <p class="subtitle">A LITTLE GIFT FROM ME</p>
+
+            <h1>A Letter For You 💌</h1>
+
+            <div class="envelope" onclick="openLetter()">
+                <div class="paper">
+                    <span>❤️</span>
+                </div>
+                <div class="flap"></div>
+                <div class="envelope-front">
+                    <span>With Love</span>
+                </div>
+            </div>
+
+            <p class="hint">Tap the envelope to open it</p>
+        </div>
+    </section>
+
+    <!-- 4. LOVE LETTER -->
+    <section id="letterPage" class="page">
+        <div class="letter-card">
+            <div class="letter-decoration">🌷</div>
+
+            <p class="subtitle">A LETTER FROM MY HEART</p>
+
+            <h1>Dear My Love,</h1>
+
+            <div id="letterText"></div>
+
+            <p class="signature">
+                With all my love,<br>
+                <span id="senderName">Someone who loves you</span> ❤️
+            </p>
+
+            <button id="cakeButton" onclick="showCake()" disabled>
+                One More Surprise 🎂
+            </button>
+        </div>
+    </section>
+
+    <!-- 5. BIRTHDAY CAKE -->
+    <section id="cakePage" class="page">
+        <div class="content">
+            <p class="subtitle">MAKE A WISH</p>
+
+            <h1>Make Your Wish! 🎂</h1>
+
+            <p class="description">
+                Pejamkan matamu sebentar,
+                pikirkan satu harapan terbaikmu,
+                lalu tiup lilinnya. ❤️
+            </p>
+
+            <div class="cake">
+                <div class="candle" onclick="blowCandle()">
+                    <div id="flame" class="flame"></div>
+                </div>
+
+                <div class="cake-top"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-bottom"></div>
+            </div>
+
+            <p id="wishText">Tap the candle and make a wish! ✨</p>
+
+            <button id="finalButton" onclick="showFinal()" disabled>
+                FINAL SURPRISE 💗
+            </button>
+        </div>
+    </section>
+
+
+<!-- 6. FINAL MESSAGE -->
+<section id="finalPage" class="page">
+    <div class="content">
+
+        <div class="final-heart">💗</div>
+
+        <p class="subtitle">ONE LAST QUESTION</p>
+
+        <h1>
+            Eits, tunggu dulu! ❤️
+        </h1>
+
+        <p class="description">
+            Sebelum acaranya selesai,
+            aku masih punya satu pertanyaan.
+
+            Setelah semua kejutan ini,
+            kamu mau apa dari aku?
+        </p>
+
+        <div class="choice-area" id="choiceArea">
+
+            <button id="giftButton" class="gift-button">
+                Mau kado 🎁
+            </button>
+
+            <button id="youButton" class="you-button"
+                onclick="chooseMe()">
+                Mau kamu ❤️
+            </button>
+
+        </div>
+
+        <div id="loveReveal" class="love-reveal">
+            <div class="reveal-heart">🥰</div>
+
+            <h2>Hehehe, pilihan yang tepat!</h2>
+
+            <p>
+                Kalau begitu, sini aku peluk
+                lewat layar dulu. ❤️
+
+                Soal kadonya...
+                mungkin aku memang kadonya.
+                Lumayan kan, paket lengkap:
+                bisa diajak cerita, bercanda,
+                dan sesekali bikin kesel.
+
+                Tapi serius,
+                aku senang bisa mengenal kamu.
+                Semoga kita punya lebih banyak
+                cerita untuk dirayakan bersama.
+
+                Happy Birthday, kesayanganku!
+            </p>
+
+            <div class="final-decoration">
+                🌷 ❤️ 🌷
+            </div>
+
+            <p class="little-note">
+                P.S. Peluk aslinya menyusul, ya.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
