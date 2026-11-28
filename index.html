@@ -5,56 +5,152 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fff0f5">
-    <meta name="description" content="A little birthday surprise made with love.">
-    <title>For My Favorite Person ❤️</title>
+    <meta name="description" content="A little birthday surprise made with love, especially for Israa.">
+
+    <title>A Little Birthday Universe for Israa 🎀</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- BACKGROUND HEARTS -->
-    <div id="hearts"></div>
+    <!-- BACKGROUND DECORATION -->
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
 
-    <!-- 1. OPENING TERMINAL -->
+    <!-- FLOATING HEARTS -->
+    <div id="hearts" aria-hidden="true"></div>
+
+
+    <!-- MUSIC BUTTON -->
+    <button
+        id="musicToggle"
+        class="music-toggle"
+        type="button"
+        aria-label="Putar musik"
+        aria-pressed="false"
+    >
+        <span class="music-icon">♫</span>
+        <span id="musicLabel">Play music</span>
+    </button>
+
+
+    <!-- YOUTUBE MUSIC PLAYER -->
+    <div class="youtube-music-wrapper">
+        <div id="youtubePlayer"></div>
+    </div>
+
+
+    <!-- =====================================
+         1. OPENING TERMINAL
+    ====================================== -->
+
     <section id="opening" class="page active">
-        <div class="terminal">
-            <div class="terminal-header">
-                <div class="dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+
+        <div class="terminal-shell">
+
+            <div class="terminal">
+
+                <div class="terminal-header">
+
+                    <div class="dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <small>birthday.exe — special edition</small>
+
+                    <span class="terminal-lock">♡</span>
+
                 </div>
-                <small>Birthday.exe</small>
+
+
+                <div class="terminal-body">
+
+                    <p class="terminal-prompt">
+                        C:\Users\Developer&gt; run birthday.exe
+                    </p>
+
+                    <div id="terminalText" aria-live="polite"></div>
+
+
+                    <div class="progress">
+                        <div id="progressBar"></div>
+                    </div>
+
+
+                    <p id="readyText" class="ready-text">
+                        Preparing a little happiness...
+                    </p>
+
+
+                    <button
+                        id="startButton"
+                        class="button button-terminal"
+                        onclick="startSurprise()"
+                        disabled
+                    >
+                        RUN PROGRAM <span>♥</span>
+                    </button>
+
+                </div>
+
             </div>
 
-            <div class="terminal-body">
-                <p class="terminal-green">C:\Users\Developer> run birthday.exe</p>
 
-                <div id="terminalText"></div>
+            <p class="terminal-caption">
+                a tiny program, with a very big amount of love
+            </p>
 
-                <div class="progress">
-                    <div id="progressBar"></div>
-                </div>
-
-                <p id="readyText">Initializing surprise...</p>
-
-                <button id="startButton" onclick="startSurprise()" disabled>
-                    RUN PROGRAM ❤️
-                </button>
-            </div>
         </div>
+
     </section>
 
-    <!-- 2. WELCOME -->
-    <section id="welcome" class="page">
-        <div class="content">
-            <div class="floating-icon">✨</div>
 
-            <p class="subtitle">A SPECIAL DAY FOR SOMEONE SPECIAL</p>
+
+    <!-- =====================================
+         2. WELCOME
+    ====================================== -->
+
+    <section id="welcome" class="page">
+
+        <div class="content welcome-card">
+
+            <div class="eyebrow">
+                <span>✦</span>
+                TODAY IS ALL ABOUT YOU
+                <span>✦</span>
+            </div>
+
+
+            <div class="hero-sticker" aria-hidden="true">
+                <span>🎀</span>
+                <i>✦</i>
+                <b>♡</b>
+            </div>
+
+
+            <p class="subtitle">
+                A SPECIAL DAY FOR SOMEONE SPECIAL
+            </p>
+
 
             <h1>
                 Happy Birthday,<br>
-                <span id="personName">My Love</span> ❤️
+
+                <span id="personName">Israa</span>
+
+                <span class="title-heart">♥</span>
             </h1>
+
 
             <p class="description">
                 Selamat ulang tahun, manusia kesayangan.
@@ -65,156 +161,366 @@
                 Tenang, bukan tagihan atau tugas tambahan. WKWK.
             </p>
 
-            <button onclick="openEnvelopePage()">
-                Open Your Surprise 💌
+
+            <button class="button" onclick="openEnvelopePage()">
+                Open Your Surprise <span>💌</span>
             </button>
+
+
+            <p class="tiny-note">
+                made with love, just for you
+            </p>
+
         </div>
+
     </section>
 
-    <!-- 3. ENVELOPE -->
+
+
+    <!-- =====================================
+         3. ENVELOPE
+    ====================================== -->
+
     <section id="envelopePage" class="page">
+
         <div class="content">
-            <p class="subtitle">A LITTLE GIFT FROM ME</p>
 
-            <h1>A Letter For You 💌</h1>
+            <div class="section-sticker">💌</div>
 
-            <div class="envelope" onclick="openLetter()">
-                <div class="paper">
-                    <span>❤️</span>
-                </div>
-                <div class="flap"></div>
-                <div class="envelope-front">
-                    <span>With Love</span>
-                </div>
+            <p class="subtitle">
+                A LITTLE GIFT FROM ME
+            </p>
+
+
+            <h1>
+                A Letter <em>For You</em>
+            </h1>
+
+
+            <p class="description compact">
+                Ada sesuatu yang ingin aku sampaikan.
+                Buka pelan-pelan, ya.
+            </p>
+
+
+            <button
+                class="envelope-button"
+                type="button"
+                onclick="openLetter()"
+                aria-label="Buka amplop"
+            >
+
+                <span class="envelope">
+
+                    <span class="paper">
+                        <span>♥</span>
+                        <small>a letter for you</small>
+                    </span>
+
+                    <span class="envelope-back"></span>
+
+                    <span class="flap"></span>
+
+                    <span class="envelope-front">
+                        <span>With Love</span>
+                        <b>♥</b>
+                    </span>
+
+                    <span class="envelope-seal">♥</span>
+
+                </span>
+
+            </button>
+
+
+            <p class="hint">
+                Tap the envelope to open it ✨
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         4. LOVE LETTER
+    ====================================== -->
+
+    <section id="letterPage" class="page page-scroll">
+
+        <article class="letter-card">
+
+            <div class="letter-top">
+                <span>✿</span>
+                <span>♡</span>
+                <span>✿</span>
             </div>
 
-            <p class="hint">Tap the envelope to open it</p>
-        </div>
-    </section>
 
-    <!-- 4. LOVE LETTER -->
-    <section id="letterPage" class="page">
-        <div class="letter-card">
             <div class="letter-decoration">🌷</div>
 
-            <p class="subtitle">A LETTER FROM MY HEART</p>
 
-            <h1>Dear My Love,</h1>
+            <p class="subtitle">
+                A LETTER FROM MY HEART
+            </p>
 
-            <div id="letterText"></div>
+
+            <h1>
+                Dear <span id="letterPersonName">Israa</span>,
+            </h1>
+
+
+            <div id="letterText" aria-live="polite"></div>
+
+
+            <div id="letterControls" class="letter-controls">
+
+                <button
+                    id="skipLetterButton"
+                    class="text-button"
+                    type="button"
+                    onclick="skipLetter()"
+                >
+                    Skip typing ↓
+                </button>
+
+            </div>
+
 
             <p class="signature">
                 With all my love,<br>
-                <span id="senderName">Someone who loves you</span> ❤️
+
+                <span id="senderName">
+                    Your Favorite Person
+                </span>
+
+                ♥
             </p>
 
-            <button id="cakeButton" onclick="showCake()" disabled>
-                One More Surprise 🎂
+
+            <button
+                id="cakeButton"
+                class="button"
+                onclick="showCake()"
+                disabled
+            >
+                One More Surprise <span>🎂</span>
             </button>
-        </div>
+
+
+            <div class="letter-bottom">
+                sealed with a little love ♡
+            </div>
+
+        </article>
+
     </section>
 
-    <!-- 5. BIRTHDAY CAKE -->
+
+
+    <!-- =====================================
+         5. BIRTHDAY CAKE
+    ====================================== -->
+
     <section id="cakePage" class="page">
+
         <div class="content">
-            <p class="subtitle">MAKE A WISH</p>
 
-            <h1>Make Your Wish! 🎂</h1>
+            <div class="section-sticker">🎀</div>
 
-            <p class="description">
+
+            <p class="subtitle">
+                MAKE A WISH, BIRTHDAY GIRL
+            </p>
+
+
+            <h1>
+                Make Your <em>Wish!</em> 🎂
+            </h1>
+
+
+            <p class="description compact">
                 Pejamkan matamu sebentar,
                 pikirkan satu harapan terbaikmu,
                 lalu tiup lilinnya. ❤️
             </p>
 
-            <div class="cake">
-                <div class="candle" onclick="blowCandle()">
-                    <div id="flame" class="flame"></div>
+
+            <div class="cake-stage">
+
+                <div class="sparkle sparkle-a">✦</div>
+                <div class="sparkle sparkle-b">✧</div>
+
+
+                <div class="cake">
+
+                    <div
+                        class="candle"
+                        role="button"
+                        tabindex="0"
+                        onclick="blowCandle()"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();blowCandle();}"
+                        aria-label="Tiup lilin"
+                    >
+
+                        <div id="flame" class="flame"></div>
+
+                    </div>
+
+
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+                    <div class="cake-plate"></div>
+
                 </div>
 
-                <div class="cake-top"></div>
-                <div class="cake-middle"></div>
-                <div class="cake-bottom"></div>
             </div>
 
-            <p id="wishText">Tap the candle and make a wish! ✨</p>
 
-            <button id="finalButton" onclick="showFinal()" disabled>
-                FINAL SURPRISE 💗
+            <p id="wishText" class="wish-text">
+                Tap the candle and make a wish! ✨
+            </p>
+
+
+            <button
+                id="finalButton"
+                class="button"
+                onclick="showFinal()"
+                disabled
+            >
+                FINAL SURPRISE <span>💗</span>
             </button>
+
         </div>
+
     </section>
 
 
-<!-- 6. FINAL MESSAGE -->
-<section id="finalPage" class="page">
-    <div class="content">
 
-        <div class="final-heart">💗</div>
+    <!-- =====================================
+         6. FINAL MESSAGE
+    ====================================== -->
 
-        <p class="subtitle">ONE LAST QUESTION</p>
+    <section id="finalPage" class="page page-scroll">
 
-        <h1>
-            Eits, tunggu dulu! ❤️
-        </h1>
+        <div class="content final-content">
 
-        <p class="description">
-            Sebelum acaranya selesai,
-            aku masih punya satu pertanyaan.
+            <div class="final-heart">💗</div>
 
-            Setelah semua kejutan ini,
-            kamu mau apa dari aku?
-        </p>
 
-        <div class="choice-area" id="choiceArea">
-
-            <button id="giftButton" class="gift-button">
-                Mau kado 🎁
-            </button>
-
-            <button id="youButton" class="you-button"
-                onclick="chooseMe()">
-                Mau kamu ❤️
-            </button>
-
-        </div>
-
-        <div id="loveReveal" class="love-reveal">
-            <div class="reveal-heart">🥰</div>
-
-            <h2>Hehehe, pilihan yang tepat!</h2>
-
-            <p>
-                Kalau begitu, sini aku peluk
-                lewat layar dulu. ❤️
-
-                Soal kadonya...
-                mungkin aku memang kadonya.
-                Lumayan kan, paket lengkap:
-                bisa diajak cerita, bercanda,
-                dan sesekali bikin kesel.
-
-                Tapi serius,
-                aku senang bisa mengenal kamu.
-                Semoga kita punya lebih banyak
-                cerita untuk dirayakan bersama.
-
-                Happy Birthday, kesayanganku!
-            </p>
-
-            <div class="final-decoration">
-                🌷 ❤️ 🌷
+            <div class="eyebrow">
+                <span>✦</span>
+                ONE LAST QUESTION
+                <span>✦</span>
             </div>
 
-            <p class="little-note">
-                P.S. Peluk aslinya menyusul, ya.
+
+            <h1>
+                Eits, tunggu dulu! <span>♥</span>
+            </h1>
+
+
+            <p class="description">
+                Sebelum acaranya selesai,
+                aku masih punya satu pertanyaan.
+                Setelah semua kejutan ini,
+                kamu mau apa dari aku?
             </p>
+
+
+            <div class="choice-area" id="choiceArea">
+
+                <button
+                    id="giftButton"
+                    class="gift-button"
+                    type="button"
+                >
+                    Mau kado 🎁
+                </button>
+
+
+                <button
+                    id="youButton"
+                    class="you-button"
+                    type="button"
+                    onclick="chooseMe()"
+                >
+                    Mau kamu ❤️
+                </button>
+
+            </div>
+
+
+
+            <!-- LOVE REVEAL -->
+
+            <div id="loveReveal" class="love-reveal">
+
+                <div class="reveal-heart">🥰</div>
+
+
+                <h2>
+                    Hehehe, pilihan yang tepat!
+                </h2>
+
+
+                <p>
+                    Kalau begitu, sini aku peluk lewat layar dulu. ❤️
+
+                    Soal kadonya...
+                    mungkin aku memang kadonya. Lumayan kan,
+                    paket lengkap: bisa diajak cerita,
+                    bercanda, dan sesekali bikin kesel.
+
+                    Tapi serius, aku senang bisa mengenal kamu.
+                    Semoga kita punya lebih banyak cerita
+                    untuk dirayakan bersama.
+
+                    Happy Birthday, kesayanganku!
+                </p>
+
+
+                <div class="final-decoration">
+                    🌷　❤️　🌷
+                </div>
+
+
+                <p class="little-note">
+                    P.S. Peluk aslinya menyusul, ya. ♡
+                </p>
+
+
+                <button
+                    class="button replay-button"
+                    onclick="replay()"
+                >
+                    Ulangi kejutan ↻
+                </button>
+
+            </div>
+
+
+            <p class="footer-note">
+                the world is a little sweeter with you in it
+            </p>
+
         </div>
 
-    </div>
-</section>
+    </section>
 
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <!-- LOAD WEBSITE SCRIPT FIRST -->
     <script src="script.js"></script>
+
+    <!-- LOAD YOUTUBE IFRAME API AFTER SCRIPT.JS -->
+    <script src="https://www.youtube.com/iframe_api"></script>
 
 </body>
 </html>
