@@ -1,14 +1,13 @@
-
 /* =====================================
    PERSONALIZATION
    UBAH NAMA DAN PESAN DI SINI
 ===================================== */
-// alert("JAVASCRIPT BERHASIL TERHUBUNG!");
+
 const CONFIG = {
-    personName: "Sayang",
+    personName: "Israa",
     senderName: "Your Favorite Person",
 
-    letter: `Happy Birthday, Sayang! ❤️
+    letter: `Happy Birthday, Israa! ❤️
 
 Akhirnya hari ini datang juga.
 Hari ketika manusia yang satu ini resmi bertambah umur.
@@ -37,7 +36,7 @@ Kamu sudah melakukan yang terbaik
 dan aku harap kamu selalu punya alasan
 untuk tersenyum.
 
-Sekali lagi, selamat ulang tahun, Sayang.
+Sekali lagi, selamat ulang tahun, Israa.
 Jangan lupa bahagia.
 Kalau bisa, bahagianya sama aku juga.
 
@@ -45,31 +44,77 @@ With love,
 Your favorite human. ❤️`
 };
 
+
 /* =====================================
-   INITIALIZATION
+   ELEMENTS & INITIALIZATION
 ===================================== */
 
-document.getElementById("personName").textContent =
-    CONFIG.personName;
+const $ = (id) => document.getElementById(id);
 
-document.getElementById("senderName").textContent =
-    CONFIG.senderName;
+const terminalText = $("terminalText");
+const progressBar = $("progressBar");
+const startButton = $("startButton");
+const giftButton = $("giftButton");
+const heartsContainer = $("hearts");
 
-const terminalText = document.getElementById("terminalText");
-const progressBar = document.getElementById("progressBar");
-const startButton = document.getElementById("startButton");
+const musicToggle = $("musicToggle");
+const musicLabel = $("musicLabel");
 
-let currentMessage = 0;
+/* YOUTUBE MUSIC VARIABLES */
+
+let music = null;
+let musicReady = false;
+let musicPlaying = false;
+let pendingPlay = false;
+
+const MUSIC_VIDEO_ID = "MlThQTo6D8A";
+const MUSIC_START_SECOND = 0;   // ganti mis. 45 kalau mau mulai dari reff
+const MUSIC_VOLUME = 70;
+
+$("personName").textContent = CONFIG.personName;
+$("letterPersonName").textContent = CONFIG.personName;
+$("senderName").textContent = CONFIG.senderName;
+
+let terminalIndex = 0;
+let letterTimer = null;
+let letterIndex = 0;
+let heartsEnabled = true;
+let giftDodges = 0;
 
 const terminalMessages = [
     "> Initializing Birthday.exe...",
     "> Connecting to happiness server...",
     "> Searching for someone special...",
-    "> Special person detected ❤️",
+    "> Special person detected: " + CONFIG.personName + " ♥",
     "> Loading beautiful memories...",
     "> Preparing a special surprise...",
     "> All systems ready!"
 ];
+
+
+/* =====================================
+   MUSIC HELPERS
+===================================== */
+
+function playMusic() {
+
+    if (musicReady && music) {
+
+        music.unMute();
+        music.setVolume(MUSIC_VOLUME);
+        music.playVideo();
+
+    } else {
+
+        // Player belum siap: putar otomatis begitu onReady jalan
+        pendingPlay = true;
+
+        if (musicLabel) {
+            musicLabel.textContent = "Loading music...";
+        }
+    }
+}
+
 
 /* =====================================
    TERMINAL LOADING
@@ -78,29 +123,35 @@ const terminalMessages = [
 function terminalLoading() {
     const interval = setInterval(() => {
 
-        terminalText.innerHTML +=
-            terminalMessages[currentMessage] + "<br>";
+        if (terminalIndex >= terminalMessages.length) {
+            clearInterval(interval);
+            return;
+        }
 
-        currentMessage++;
+        const line = document.createElement("div");
 
-        const percentage =
-            (currentMessage / terminalMessages.length) * 100;
+        line.textContent = terminalMessages[terminalIndex];
 
-        progressBar.style.width = percentage + "%";
+        terminalText.appendChild(line);
 
-        if (currentMessage >= terminalMessages.length) {
+        terminalIndex++;
+
+        progressBar.style.width =
+            (terminalIndex / terminalMessages.length) * 100 + "%";
+
+        if (terminalIndex === terminalMessages.length) {
+
             clearInterval(interval);
 
-            document.getElementById("readyText").textContent =
-                "System ready. A little surprise awaits you ❤️";
+            $("readyText").textContent =
+                "System ready. A little surprise awaits you ♥";
 
             startButton.disabled = false;
         }
 
-    }, 850);
+    }, 720);
 }
 
-terminalLoading();
 
 /* =====================================
    PAGE NAVIGATION
@@ -108,11 +159,15 @@ terminalLoading();
 
 function showPage(id) {
 
-    document.querySelectorAll(".page").forEach(page => {
+    const target = $(id);
+
+    if (!target) return;
+
+    document.querySelectorAll(".page").forEach((page) => {
         page.classList.remove("active");
     });
 
-    document.getElementById(id).classList.add("active");
+    target.classList.add("active");
 
     window.scrollTo({
         top: 0,
@@ -120,117 +175,171 @@ function showPage(id) {
     });
 }
 
-/* =====================================
-   START SURPRISE
-===================================== */
-
 function startSurprise() {
+
+    // Dipanggil langsung dari klik tombol, jadi browser mengizinkan suara
+    playMusic();
+
     showPage("welcome");
-    createHearts(20);
+
+    createHearts(16);
 }
 
 function openEnvelopePage() {
+
     showPage("envelopePage");
 }
 
+
 /* =====================================
-   OPEN ENVELOPE
+   ENVELOPE & LETTER
 ===================================== */
 
 function openLetter() {
 
     const envelope = document.querySelector(".envelope");
 
-    if (envelope.classList.contains("open")) {
+    if (!envelope || envelope.classList.contains("open")) {
         return;
     }
 
     envelope.classList.add("open");
 
     setTimeout(() => {
+
         showPage("letterPage");
+
         typeLetter();
-    }, 1100);
+
+    }, 900);
 }
 
-/* =====================================
-   TYPEWRITER LETTER
-===================================== */
 
 function typeLetter() {
 
-    const element = document.getElementById("letterText");
-    const cakeButton = document.getElementById("cakeButton");
+    const element = $("letterText");
+    const cakeButton = $("cakeButton");
+    const skipButton = $("skipLetterButton");
+
+    clearInterval(letterTimer);
 
     element.textContent = "";
+
+    letterIndex = 0;
+
     cakeButton.disabled = true;
 
+    skipButton.hidden = false;
+
     const text = CONFIG.letter;
-    let index = 0;
 
-    const interval = setInterval(() => {
+    const step = () => {
 
-        element.textContent += text.charAt(index);
-        index++;
+        element.textContent += text.charAt(letterIndex);
 
-        if (index >= text.length) {
-            clearInterval(interval);
+        letterIndex++;
+
+        if (letterIndex >= text.length) {
+
+            clearInterval(letterTimer);
+
+            letterTimer = null;
+
             cakeButton.disabled = false;
-        }
 
-    }, 30);
+            skipButton.hidden = true;
+        }
+    };
+
+    letterTimer = setInterval(step, 22);
 }
+
+
+function skipLetter() {
+
+    clearInterval(letterTimer);
+
+    letterTimer = null;
+
+    $("letterText").textContent = CONFIG.letter;
+
+    $("cakeButton").disabled = false;
+
+    $("skipLetterButton").hidden = true;
+}
+
+
+function showCake() {
+
+    showPage("cakePage");
+}
+
 
 /* =====================================
    BIRTHDAY CAKE
 ===================================== */
 
-function showCake() {
-    showPage("cakePage");
-}
-
 function blowCandle() {
 
-    const flame = document.getElementById("flame");
-    const wishText = document.getElementById("wishText");
-    const finalButton = document.getElementById("finalButton");
+    const flame = $("flame");
+    const finalButton = $("finalButton");
 
-    if (flame.classList.contains("off")) {
+    if (!flame || flame.classList.contains("off")) {
         return;
     }
 
     flame.classList.add("off");
 
-    wishText.textContent =
+    $("wishText").textContent =
         "Your wish has been sent to the universe! ✨❤️";
 
     finalButton.disabled = false;
 
-    createHearts(35);
+    createHearts(28);
+
+    createConfetti(55);
 }
 
-/* =====================================
-   FINAL SURPRISE
-===================================== */
 
 function showFinal() {
+
     showPage("finalPage");
-    createHearts(45);
+
+    createHearts(32);
 }
 
+
 /* =====================================
-   FLOATING HEART ANIMATION
+   FLOATING HEARTS
 ===================================== */
 
-function createHearts(amount = 15) {
+function createHearts(amount = 12) {
 
-    const container = document.getElementById("hearts");
+    if (!heartsEnabled || !heartsContainer) {
+        return;
+    }
 
-    const emojis = ["❤️", "💗", "💕", "💖", "🌸", "🌷"];
+    const emojis = [
+        "❤️",
+        "💗",
+        "💕",
+        "💖",
+        "🌸",
+        "🌷"
+    ];
 
-    for (let i = 0; i < amount; i++) {
+    const current = heartsContainer.childElementCount;
+
+    const allowed = Math.min(
+        amount,
+        Math.max(0, 42 - current)
+    );
+
+    for (let i = 0; i < allowed; i++) {
 
         const heart = document.createElement("div");
+
+        const duration = 4 + Math.random() * 3.5;
 
         heart.className = "heart";
 
@@ -240,13 +349,11 @@ function createHearts(amount = 15) {
         heart.style.left = Math.random() * 100 + "vw";
 
         heart.style.fontSize =
-            (14 + Math.random() * 18) + "px";
-
-        const duration = 4 + Math.random() * 4;
+            (13 + Math.random() * 17) + "px";
 
         heart.style.animationDuration = duration + "s";
 
-        container.appendChild(heart);
+        heartsContainer.appendChild(heart);
 
         setTimeout(() => {
             heart.remove();
@@ -254,63 +361,155 @@ function createHearts(amount = 15) {
     }
 }
 
+
 /* =====================================
-   BACKGROUND ANIMATION
+   CONFETTI
 ===================================== */
 
-setInterval(() => {
-    if (document.visibilityState === "visible") {
-        createHearts(3);
+function createConfetti(amount = 45) {
+
+    const colors = [
+        "#f39ab6",
+        "#ffd2df",
+        "#e9b7d1",
+        "#fff0a8",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+
+        const piece = document.createElement("span");
+
+        const duration = 1800 + Math.random() * 1800;
+
+        piece.style.position = "fixed";
+        piece.style.zIndex = "15";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.top = "-15px";
+
+        piece.style.width =
+            (5 + Math.random() * 6) + "px";
+
+        piece.style.height =
+            (8 + Math.random() * 9) + "px";
+
+        piece.style.borderRadius =
+            Math.random() > .5 ? "50%" : "2px";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.pointerEvents = "none";
+
+        piece.animate(
+            [
+                {
+                    transform: "translate3d(0,0,0) rotate(0deg)",
+                    opacity: 1
+                },
+                {
+                    transform: `translate3d(${(Math.random() - .5) * 180}px, ${window.innerHeight + 40}px, 0) rotate(${Math.random() * 900}deg)`,
+                    opacity: .1
+                }
+            ],
+            {
+                duration: duration,
+                easing: "cubic-bezier(.2,.7,.3,1)"
+            }
+        );
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, duration);
     }
-}, 2500);
-
-
-/* =====================================
-   PILIHAN TERAKHIR - TOMBOL KABUR
-===================================== */
-
-const giftButton = document.getElementById("giftButton");
-
-function dodgeGift() {
-    const area = document.getElementById("choiceArea");
-
-    const maxX = area.clientWidth - giftButton.offsetWidth;
-    const maxY = area.clientHeight - giftButton.offsetHeight;
-
-    const randomX = Math.max(0, Math.random() * maxX);
-    const randomY = Math.max(0, Math.random() * maxY);
-
-    giftButton.style.left = randomX + "px";
-    giftButton.style.top = randomY + "px";
 }
 
-giftButton.addEventListener("pointerenter", dodgeGift);
-
-giftButton.addEventListener("pointerdown", function(event) {
-    event.preventDefault();
-    dodgeGift();
-});
-
-giftButton.addEventListener("click", dodgeGift);
-
 
 /* =====================================
-   PILIH MAU AKU
+   FINAL CHOICE - DODGING GIFT BUTTON
 ===================================== */
 
+function dodgeGift() {
+
+    const area = $("choiceArea");
+
+    if (
+        !area ||
+        !giftButton ||
+        giftButton.style.display === "none"
+    ) {
+        return;
+    }
+
+    const maxX = Math.max(
+        0,
+        area.clientWidth - giftButton.offsetWidth
+    );
+
+    const maxY = Math.max(
+        0,
+        area.clientHeight - giftButton.offsetHeight
+    );
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    giftButton.style.left = `${x}px`;
+    giftButton.style.top = `${y}px`;
+
+    giftDodges++;
+
+    if (giftDodges === 3) {
+        giftButton.textContent = "Hehe, coba lagi 🎁";
+    }
+}
+
+
+if (giftButton) {
+
+    giftButton.addEventListener("pointerenter", (event) => {
+
+        if (event.pointerType === "mouse") {
+            dodgeGift();
+        }
+
+    });
+
+    giftButton.addEventListener("pointerdown", (event) => {
+
+        event.preventDefault();
+
+        dodgeGift();
+
+    });
+
+    giftButton.addEventListener("click", (event) => {
+
+        event.preventDefault();
+
+        dodgeGift();
+
+    });
+}
+
+
 function chooseMe() {
-    const reveal = document.getElementById("loveReveal");
+
+    const reveal = $("loveReveal");
 
     reveal.classList.add("show");
 
-    createHearts(35);
+    createHearts(30);
 
-    document.getElementById("youButton").textContent =
-        "Pilihan terbaik ❤️";
+    $("youButton").textContent = "Pilihan terbaik ❤️";
 
-    document.getElementById("youButton").disabled = true;
+    $("youButton").disabled = true;
 
-    document.getElementById("giftButton").style.display = "none";
+    giftButton.style.display = "none";
 
     reveal.scrollIntoView({
         behavior: "smooth",
@@ -318,10 +517,146 @@ function chooseMe() {
     });
 }
 
+
+/* =====================================
+   YOUTUBE MUSIC PLAYER
+===================================== */
+
+window.onYouTubeIframeAPIReady = function () {
+
+    if (!document.getElementById("youtubePlayer")) {
+        console.error("Elemen youtubePlayer tidak ditemukan.");
+        return;
+    }
+
+    music = new YT.Player("youtubePlayer", {
+
+        width: "300",
+        height: "169",
+
+        videoId: MUSIC_VIDEO_ID,
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: MUSIC_VIDEO_ID,
+            start: MUSIC_START_SECOND,
+            playsinline: 1,
+            rel: 0
+        },
+
+        events: {
+
+            onReady: function () {
+
+                musicReady = true;
+
+                if (musicLabel) {
+                    musicLabel.textContent = "Play music";
+                }
+
+                // Kalau tombol RUN PROGRAM sudah ditekan sebelum player siap
+                if (pendingPlay) {
+                    pendingPlay = false;
+                    playMusic();
+                }
+            },
+
+            onStateChange: function (event) {
+
+                if (event.data === YT.PlayerState.PLAYING) {
+
+                    musicPlaying = true;
+
+                    if (musicToggle) {
+                        musicToggle.classList.add("is-playing");
+                        musicToggle.setAttribute("aria-pressed", "true");
+                    }
+
+                    if (musicLabel) {
+                        musicLabel.textContent = "Pause music";
+                    }
+                }
+
+                if (
+                    event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED
+                ) {
+
+                    musicPlaying = false;
+
+                    if (musicToggle) {
+                        musicToggle.classList.remove("is-playing");
+                        musicToggle.setAttribute("aria-pressed", "false");
+                    }
+
+                    if (musicLabel) {
+                        musicLabel.textContent = "Play music";
+                    }
+                }
+            },
+
+            onError: function (event) {
+
+                console.error("YouTube Player Error:", event.data);
+
+                if (musicLabel) {
+                    musicLabel.textContent = "Music unavailable";
+                }
+            }
+        }
+    });
+};
+
+
+function toggleMusic() {
+
+    if (!musicReady || !music) {
+
+        if (musicLabel) {
+            musicLabel.textContent = "Loading music...";
+        }
+
+        return;
+    }
+
+    if (musicPlaying) {
+
+        music.pauseVideo();
+
+    } else {
+
+        playMusic();
+    }
+}
+
+
+if (musicToggle) {
+    musicToggle.addEventListener("click", toggleMusic);
+}
+
+
 /* =====================================
    REPLAY
 ===================================== */
 
 function replay() {
-    location.reload();
+
+    window.location.reload();
 }
+
+
+/* =====================================
+   START
+===================================== */
+
+terminalLoading();
+
+setInterval(() => {
+
+    if (document.visibilityState === "visible") {
+        createHearts(2);
+    }
+
+}, 3200);
