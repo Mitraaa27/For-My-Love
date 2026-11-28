@@ -67,8 +67,8 @@ let musicReady = false;
 let musicPlaying = false;
 let pendingPlay = false;
 
-const MUSIC_VIDEO_ID = "MlThQTo6D8A";
-const MUSIC_START_SECOND = 0;   // ganti mis. 45 kalau mau mulai dari reff
+const MUSIC_VIDEO_ID = "FcOctsNXyjk";
+const MUSIC_START_SECOND = 18;   // ganti mis. 45 kalau mau mulai dari reff
 const MUSIC_VOLUME = 70;
 
 $("personName").textContent = CONFIG.personName;
@@ -660,3 +660,28 @@ setInterval(() => {
     }
 
 }, 3200);
+
+/* =====================================
+   MUSIK MULAI DI INTERAKSI PERTAMA
+===================================== */
+
+(function unlockMusicOnFirstInteraction() {
+
+    const events = ["click", "touchend", "keydown"];
+
+    const handler = () => {
+
+        events.forEach((name) =>
+            document.removeEventListener(name, handler, true)
+        );
+
+        if (!musicPlaying) {
+            playMusic();
+        }
+    };
+
+    events.forEach((name) =>
+        document.addEventListener(name, handler, true)
+    );
+
+})();
